@@ -288,6 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
    SİTE VERİSİ — siteyi güncellemek için yalnızca bu bölümü düzenle.
    - Yeni projeyi `projects` listesinin EN BAŞINA ekle (en yeni en üstte).
    - `url` doluysa proje YAYINDA, boşsa YAKINDA görünür.
+   - `store`: isteğe bağlı mağaza bağlantısı (Google Play). Doluysa detayda ayrı bir "Google Play'de aç" düğmesi çıkar.
    - `platform`: panoda yazan platform metni.
    - `lang: "en"`: İngilizce adlarda büyük harfi İngilizce yazar (WIN, İ değil).
    - `categories`: "web", "android", "arac", "egitim" değerlerinden biri ya da birkaçı.
@@ -308,7 +309,8 @@ const SITE_DATA = {
         "Günlük, haftalık ve yıllık ciro ile kâr raporları",
         "İnternetsiz çalışma, reklamsız kullanım"
       ],
-      url: "https://play.google.com/store/apps/details?id=com.scheck.pos"
+      url: "https://sinekvalesii.github.io/scheck/",
+      store: "https://play.google.com/store/apps/details?id=com.scheck.pos"
     },
     {
       title: "Aday Memur",
@@ -602,11 +604,19 @@ const SITE_DATA = {
     if (isLive) {
       const a = document.createElement("a");
       a.className = "btn pri"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = 'Projeyi aç <svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg>';
+      const arrow = '<svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg>';
+      a.innerHTML = (p.store ? "Siteyi aç " : "Projeyi aç ") + arrow;
+      actions.append(a);
+      if (p.store) {
+        const g = document.createElement("a");
+        g.className = "btn ghost"; g.href = p.store; g.target = "_blank"; g.rel = "noopener";
+        g.innerHTML = "Google Play'de aç " + arrow;
+        actions.append(g);
+      }
       const c = document.createElement("button");
       c.type = "button"; c.className = "btn ghost"; c.textContent = "Bağlantıyı kopyala";
       c.addEventListener("click", () => copy(p.url));
-      actions.append(a, c);
+      actions.append(c);
     } else {
       const n = document.createElement("p");
       n.className = "soon-note";
