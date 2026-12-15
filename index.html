@@ -4,15 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="m selcuk — fikirden yayına giden web, Android ve Windows projeleri.">
+<meta name="description" content="selcukyus — fikirden yayına giden web, Android ve Windows projeleri.">
 <meta name="theme-color" content="#0a0a0b">
-<title>m selcuk</title>
+<title>selcukyus</title>
 <meta name="claude:search" content="Kişisel proje portföyü, havalimanı kalkış panosu gibi tasarlanmış. Projeler harfleri dönerek yerine oturan pano satırlarında listelenir; satıra tıklayınca açıklaması ve bağlantısı açılır. Koyu zemin, kehribar ve yeşil durum yazıları, biniş kartı biçiminde kısa tanıtım ve bağlantı listesi.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="canonical" href="https://sinekvalesii.github.io/selcukyus/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="selcukyus">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://sinekvalesii.github.io/selcukyus/">
+<meta property="og:title" content="selcukyus — projeler">
+<meta property="og:description" content="selcukyus — fikirden yayına giden web, Android ve Windows projeleri.">
+<meta property="og:image" content="https://sinekvalesii.github.io/selcukyus/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kalkış panosu karolarıyla yazılmış selcukyus">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="selcukyus — projeler">
+<meta name="twitter:description" content="selcukyus — fikirden yayına giden web, Android ve Windows projeleri.">
+<meta name="twitter:image" content="https://sinekvalesii.github.io/selcukyus/og.png">
+
+<!-- Fontlar sitede barındırılır (Google Fonts, OFL); yalnızca Türkçe ve Latin karakterler. İlk ekrandakiler önden yüklenir. -->
+<link rel="preload" href="fonts/barlowcondensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlowcondensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibmplexsans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibmplexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibmplexmono-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlowcondensed-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlowcondensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlowcondensed-700.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fonts/ibmplexmono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(fonts/ibmplexmono-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibmplexsans-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/ibmplexsans-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibmplexsans-600.woff2) format("woff2")}
 /* Layout: havalimanı kalkış panosu — dev isim, çevrilen harf karolarından oluşan proje panosu, biniş kartı biçiminde "kimdir", pano satırı biçiminde bağlantılar. Bilinçli olarak tek, koyu tema. */
 :root{
   --bg:#0a0a0b;
@@ -57,7 +86,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* giriş */
 .hero{padding-block:clamp(40px,7vw,88px) clamp(32px,5vw,56px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:end}
-.name{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(84px,17vw,216px);line-height:.82;letter-spacing:-.01em}
+.name{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(84px,17vw,216px);line-height:.82;letter-spacing:-.01em;white-space:nowrap}
 .name .dot{color:var(--amber)}
 .lead{margin:22px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:34ch;color:#d9d4c8}
 .meta{border-top:1px solid var(--line)}
@@ -91,8 +120,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .flaps{display:flex;gap:3px}
 .f{position:relative;width:var(--cw);height:calc(var(--cw)*1.36);border-radius:3px;background:linear-gradient(180deg,var(--tile-2) 0 49.5%,#141518 50.5% 100%);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:calc(var(--cw)*.92);line-height:1;color:var(--ink);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 0 rgba(0,0,0,.6)}
 .f::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.75)}
-.f.flip{animation:flip .09s linear}
-@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.55)}100%{transform:scaleY(1)}}
+.f{contain:strict}
+.f.fa{animation:flip-a .09s linear}
+.f.fb{animation:flip-b .09s linear}
+@keyframes flip-a{0%{transform:scaleY(1)}50%{transform:scaleY(.55)}100%{transform:scaleY(1)}}
+@keyframes flip-b{0%{transform:scaleY(1)}50%{transform:scaleY(.55)}100%{transform:scaleY(1)}}
 .nmt{display:none;font-family:var(--display);font-weight:600;font-size:30px;line-height:1.05;letter-spacing:.02em;min-width:0;overflow-wrap:anywhere}
 .st-live .f{color:var(--go)}
 .st-soon .f{color:var(--amber)}
@@ -106,7 +138,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hl li{display:grid;grid-template-columns:14px 1fr;gap:8px;font-size:15px;color:#d9d4c8}
 .hl li::before{content:"→";font-family:var(--mono);font-size:12px;color:var(--amber);padding-top:3px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:4px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:filter .2s,background .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;white-space:nowrap;border-radius:4px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:filter .2s,background .2s}
 .btn.pri{background:var(--amber);color:#1a1400}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn.ghost{background:var(--tile);border:1px solid var(--line)}
@@ -173,7 +205,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 }
 @media (max-width:640px){
   :root{--cw:21px}
-  .top nav{display:none}
+  .top nav{gap:14px;font-size:11px;letter-spacing:.06em}
+  .top nav a{display:flex;align-items:center;min-height:44px}
+  .clock{display:none}
+  .name{font-size:clamp(72px,22vw,140px)}
   .board{padding:4px;border-radius:8px}
   .cols{display:none}
   .row{grid-template-columns:auto minmax(0,1fr) 18px;gap:10px 14px;padding:16px 10px}
@@ -188,6 +223,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   .link .no{display:none}
   .link .nm{font-size:24px}
 }
+@media (max-width:640px),(pointer:coarse){
+  .filters button{min-height:44px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -198,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 
 <header class="top gut">
   <div class="wrap">
-    <a class="mark" href="#top">m selcuk</a>
+    <a class="mark" href="#top">selcukyus</a>
     <nav aria-label="Ana menü">
       <a href="#kalkislar">Projeler</a>
       <a href="#kimdir">Kimdir</a>
@@ -212,7 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   <section class="hero gut">
     <div class="wrap hero-grid">
       <div>
-        <h1 class="name">m selcuk</h1>
+        <h1 class="name">selcukyus</h1>
         <p class="lead">Fikirden yayına giden projeler. Her biri bir kalkış; bazıları havada, bazıları pistte sırasını bekliyor.</p>
       </div>
       <div class="meta" aria-label="Özet">
@@ -249,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
             <span class="to">Herkes için teknoloji</span>
           </div>
           <div class="fields">
-            <div><span>Yolcu</span><strong>m selcuk</strong></div>
+            <div><span>Yolcu</span><strong>selcukyus</strong></div>
             <div><span>İmza</span><strong>selcukyus</strong></div>
             <div><span>Kapı</span><strong>GitHub</strong></div>
           </div>
@@ -324,7 +362,8 @@ const SITE_DATA = {
         "Yeni ilanlarda e-posta ve tarayıcı bildirimi",
         "Android uygulaması Google Play'de"
       ],
-      url: "https://sinekvalesii.github.io/adaymemurweb/"
+      url: "https://sinekvalesii.github.io/adaymemurweb/",
+      store: "https://play.google.com/store/apps/details?id=com.selcukyus.adaymemur"
     },
     {
       title: "Servis Team",
@@ -341,7 +380,7 @@ const SITE_DATA = {
     {
       title: "AZİM",
       platform: "Android · Web",
-      categories: ["android"],
+      categories: ["android", "web"],
       tagline: "66 günde kalıcı alışkanlık. Her gün tek adım.",
       about: "Yeni bir alışkanlık edinmek isteyenler için 66 günlük takip uygulaması. Her gün tek bir adımı işaretlersin, ilerlemeni görürsün.",
       highlights: [
@@ -351,14 +390,17 @@ const SITE_DATA = {
       url: "https://sinekvalesii.github.io/AzimApp/"
     },
     {
-      title: "Sınav Platformu",
+      title: "Sinalish",
+      lang: "en",
       platform: "Web",
       categories: ["egitim", "web"],
-      tagline: "KPSS, YKS, DGS ve fazlası. Ücretsiz, sana göre.",
-      about: "Sınava hazırlananlar için ücretsiz çalışma platformu. Konu bazlı denemeler çözer, eksiklerini görürsün.",
+      tagline: "Sınavına kendi notlarınla hazırlan. Ücretsiz.",
+      about: "Ders notunu, ünite özetini ya da çıkmış soruları yüklersin; Sinalish bunları soru bankasına, tekrar kartlarına ve süreli deneme sınavına çevirir.",
       highlights: [
-        "KPSS, YKS ve DGS için ayrı test akışları",
-        "Abonelik olmadan doğrudan tarayıcıda kullanım"
+        "Notlardan soru bankası ve tekrar kartları",
+        "Gerçek süreli deneme sınavı",
+        "ÖSYM, MEB, açıköğretim, ehliyet ve SRC sınavları",
+        "Şifre ya da e-posta istemez, kayıt cihazda kalır"
       ],
       url: "https://sinekvalesii.github.io/sinalish/"
     },
@@ -378,11 +420,12 @@ const SITE_DATA = {
       title: "S-Follow Radar",
       platform: "Web",
       categories: ["web", "arac"],
-      tagline: "Seni geri takip etmeyenleri gör. Giriş yok, şifre yok.",
-      about: "Instagram'dan indirdiğin resmî veri dosyasını okur; seni geri takip etmeyenleri, karşılıklı takipleri listeler. Dosya tarayıcının içinde işlenir.",
+      tagline: "Seni geri takip etmeyenleri gör. Şifren hiçbir yerde istenmez.",
+      about: "İki yolla çalışır: bilgisayarda Instagram'a giriş yaptığın sayfada konsola tek bir kod yapıştırırsın ya da Instagram'dan indirdiğin veri dosyasını yüklersin. Her şey tarayıcının içinde işlenir.",
       highlights: [
-        "Şifre ya da giriş istemez",
-        "Veri sunucuya gönderilmez, cihazda kalır",
+        "Konsol koduyla dosya beklemeden anında analiz",
+        "Veri dosyasıyla, kod çalıştırmadan analiz",
+        "Şifre istemez, veri sunucuya gönderilmez",
         "Geri takip etmeyenler, takip etmedikleriniz ve karşılıklılar ayrı listelerde"
       ],
       url: "https://sinekvalesii.github.io/S-Follow-Radar-Pro/"
@@ -496,38 +539,46 @@ const SITE_DATA = {
     return wrap;
   }
 
+  /* Harf çevirme: kareler requestAnimationFrame ile ~55 ms aralıkla işlenir.
+     Karo başına zorunlu yeniden hesaplama yok; animasyon iki eş keyframe (fa/fb) arasında
+     sınıf değiştirerek yeniden başlar. Telefonda gizli olan ad karoları atlanır. */
+  const phoneMq = window.matchMedia("(max-width:640px)");
   function flipAll(container) {
     if (reduce) return;
     const token = ++flipToken;
-    const cells = Array.from(container.querySelectorAll(".f"));
-    const plan = cells.map((el, i) => {
+    const cells = Array.from(container.querySelectorAll(phoneMq.matches ? ".st .f" : ".f"));
+    const plan = cells.map((el) => {
       const row = Number(el.closest("[data-i]")?.dataset.i || 0);
       const col = Array.prototype.indexOf.call(el.parentNode.children, el);
-      return { el, final: el.dataset.c, stop: 4 + row * 2 + col + Math.floor(Math.random() * 6) };
+      return { el, final: el.dataset.c, stop: 3 + row + Math.floor(col * 0.7) + Math.floor(Math.random() * 5), odd: false };
     });
     let frame = 0;
-    const step = () => {
+    let last = -Infinity;
+    const step = (now) => {
       if (token !== flipToken) return;
+      if (now - last < 55) { requestAnimationFrame(step); return; }
+      last = now;
       let busy = false;
-      plan.forEach((p) => {
+      for (const p of plan) {
         if (frame < p.stop) {
           busy = true;
-          if (p.final === " " && frame > p.stop - 3) { p.el.textContent = " "; return; }
+          if (p.final === " " && frame > p.stop - 3) { if (p.el.textContent !== " ") p.el.textContent = " "; continue; }
           p.el.textContent = CHARSET[(Math.random() * CHARSET.length) | 0];
-          p.el.classList.remove("flip"); void p.el.offsetWidth; p.el.classList.add("flip");
+          p.odd = !p.odd;
+          p.el.className = p.odd ? "f fa" : "f fb";
         } else if (p.el.textContent !== p.final) {
           p.el.textContent = p.final;
         }
-      });
+      }
       frame++;
-      if (busy) setTimeout(step, 55);
+      if (busy) requestAnimationFrame(step);
     };
-    step();
+    requestAnimationFrame(step);
   }
 
   /* pano */
   const rowsEl = $("rows");
-  function renderBoard() {
+  function renderBoard(animate = true) {
     rowsEl.textContent = "";
     const list = SITE_DATA.projects.filter((p) => match(p, active));
     if (!list.length) {
@@ -587,7 +638,7 @@ const SITE_DATA = {
 
       rowsEl.append(row, det);
     });
-    flipAll(rowsEl);
+    if (animate) flipAll(rowsEl);
   }
 
   function buildDetail(p, isLive) {
@@ -702,7 +753,16 @@ const SITE_DATA = {
     } catch (e) { fallbackCopy(text); }
   }
 
-  renderBoard();
+  /* İlk açılışta pano ekrana girince döner */
+  renderBoard(false);
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); flipAll(rowsEl); }
+    });
+    io.observe(rowsEl);
+  } else {
+    flipAll(rowsEl);
+  }
 })();
 </script>
 </body>
