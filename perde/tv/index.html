@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Perde Web</title>
+<title>Perde TV Web</title>
 <meta name="description" content="Perde Web: Samsung, LG ve diğer akıllı televizyonların tarayıcısında çalışan Perde. Canlı TV, radyo, oyunlar ve site kısayolları.">
 <style>
 @font-face{font-family:Perde;src:url(m.ttf);font-weight:500}
@@ -27,7 +27,7 @@ h1{position:absolute;left:64px;top:44px;margin:0;font-size:44px;font-weight:700;
 .tw{display:inline-block;vertical-align:top;width:267px;margin:0 28px 22px 0;text-align:center}
 .tw.l4{margin-right:0}
 .tile{height:150px;border-radius:24px;line-height:150px;font-size:30px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 16px;-webkit-transition:-webkit-transform .08s;transition:transform .08s}
-.tile{position:relative}.tile .lc{position:absolute;left:50%;top:22px;width:84px;height:84px;margin-left:-42px;border-radius:24px;background:#fff}.tile .lc img{position:absolute;left:10px;top:10px;width:64px;height:64px}.tile .lt{position:absolute;left:16px;right:16px;bottom:14px;line-height:30px;font-size:24px;overflow:hidden;text-overflow:ellipsis}.tile.nl .lc{display:none}.tile.nl .lt{position:static;line-height:150px;font-size:30px}
+.tile{position:relative}.tile .lc{position:absolute;left:50%;top:18px;width:80px;height:80px;margin-left:-40px;border-radius:19px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.25)}.tile .lc img{display:block;width:80px;height:80px}.tile .lc.raw{background:#fff}.tile .lc.raw img{width:54px;height:54px;margin:13px}.tile .lt{position:absolute;left:16px;right:16px;bottom:14px;line-height:30px;font-size:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile.nl .lc{display:none}.tile.nl .lt{position:static;line-height:150px;font-size:30px}
 .tile.on{-webkit-transform:scale(1.07);transform:scale(1.07);box-shadow:0 0 0 5px #fff}
 .tw .sub{font-size:19px;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card{display:inline-block;vertical-align:top;border-radius:20px;padding:0 22px;overflow:hidden;white-space:nowrap;box-sizing:border-box}
@@ -63,7 +63,7 @@ canvas{position:absolute;left:0;top:0}
 <script>
 (function () {
 "use strict";
-var VER = "1.5", PIN = "https://sinekvalesii.github.io/selcukyus/";
+var VER = "1.7", PIN = "https://sinekvalesii.github.io/selcukyus/";
 var stage = document.getElementById("stage"), scr = document.getElementById("scr");
 
 // --------------------------------------------------------------- kayit
@@ -79,8 +79,50 @@ function logoHost(u) {
   if (/(^|\.)hbomax\.com$/.test(h)) h = "hbomax.com";
   return h;
 }
-window.logoOk = function (im) { if (!im.naturalWidth || im.naturalWidth < 32) logoNo(im); };
-window.logoNo = function (im) { var t = im.parentNode && im.parentNode.parentNode; if (t) t.className += " nl"; };
+var LOGO = {};
+function logoSrc(h) { return "https://www.google.com/s2/favicons?sz=256&domain=" + encodeURIComponent(h); }
+/* Her logoyu ayni bicime getirir: bos kenarlar kirpilir, koseleri yuvarlak, tam dolu 128 piksellik bir uygulama simgesi olur. */
+function logoNorm(im) {
+  var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h;
+  var x = c.getContext("2d"); x.drawImage(im, 0, 0); var d = x.getImageData(0, 0, w, h).data;
+  var l = w, t = h, r = -1, b = -1, X, Y, k, op = 0, lum = 0, n = 0;
+  for (Y = 0; Y < h; Y++) for (X = 0; X < w; X++) { k = (Y * w + X) * 4; if (d[k + 3] > 24) { if (X < l) l = X; if (X > r) r = X; if (Y < t) t = Y; if (Y > b) b = Y; } if (d[k + 3] > 200) { lum += (d[k] * 3 + d[k + 1] * 6 + d[k + 2]) / 10; n++; } }
+  if (r < l) return "";
+  var bw = r - l + 1, bh = b - t + 1;
+  for (Y = t; Y <= b; Y++) for (X = l; X <= r; X++) if (d[(Y * w + X) * 4 + 3] > 200) op++;
+  var full = op >= bw * bh * 0.8 && Math.abs(bw - bh) <= Math.max(bw, bh) / 6, bg;
+  if (full) {
+    var pts = [[(l + r) >> 1, t + 1], [(l + r) >> 1, b - 1], [l + 1, (t + b) >> 1], [r - 1, (t + b) >> 1], [l + 2, t + 2], [r - 2, b - 2]], R = 0, G = 0, B = 0, m = 0, q;
+    for (q = 0; q < pts.length; q++) { X = Math.max(l, Math.min(r, pts[q][0])); Y = Math.max(t, Math.min(b, pts[q][1])); k = (Y * w + X) * 4; if (d[k + 3] > 200) { R += d[k]; G += d[k + 1]; B += d[k + 2]; m++; } }
+    bg = m ? "rgb(" + Math.round(R / m) + "," + Math.round(G / m) + "," + Math.round(B / m) + ")" : "#fff";
+  } else bg = n && lum / n > 225 ? "#15171c" : "#fff";
+  var S = 128, o = document.createElement("canvas"); o.width = S; o.height = S; var g = o.getContext("2d"), rd = S * 0.23;
+  g.beginPath(); g.moveTo(rd, 0); g.lineTo(S - rd, 0); g.quadraticCurveTo(S, 0, S, rd); g.lineTo(S, S - rd); g.quadraticCurveTo(S, S, S - rd, S); g.lineTo(rd, S); g.quadraticCurveTo(0, S, 0, S - rd); g.lineTo(0, rd); g.quadraticCurveTo(0, 0, rd, 0); g.closePath();
+  g.fillStyle = bg; g.fill(); g.save(); g.clip();
+  var box = full ? S : S * 0.66, sc = box / Math.max(bw, bh), dw = bw * sc, dh = bh * sc;
+  g.imageSmoothingEnabled = true; g.drawImage(c, l, t, bw, bh, (S - dw) / 2, (S - dh) / 2, dw, dh); g.restore();
+  return o.toDataURL("image/png");
+}
+window.logoOk = function (im) {
+  if (im.getAttribute("data-ok")) return;
+  var host = im.getAttribute("data-h");
+  if (!im.naturalWidth || im.naturalWidth < 32) { LOGO[host] = "-"; logoNo(im); return; }
+  var u = "";
+  if (im.getAttribute("crossorigin") !== null) { try { u = logoNorm(im); } catch (e) { u = ""; } }
+  if (u) { LOGO[host] = u; im.setAttribute("data-ok", "1"); im.src = u; }
+  else { LOGO[host] = "raw"; im.setAttribute("data-ok", "1"); im.parentNode.className += " raw"; }
+};
+window.logoNo = function (im) {
+  if (im.getAttribute("crossorigin") !== null && !im.getAttribute("data-r")) { im.setAttribute("data-r", "1"); im.removeAttribute("crossorigin"); im.src = logoSrc(im.getAttribute("data-h")) + "&r=1"; return; }
+  LOGO[im.getAttribute("data-h")] = "-"; var t = im.parentNode && im.parentNode.parentNode; if (t && t.className.indexOf(" nl") < 0) t.className += " nl";
+};
+function logoHtml(h, title) {
+  var v = LOGO[h], lt = '<div class="lt">' + esc(title) + "</div>";
+  if (v === "-") return "";
+  if (v && v !== "raw") return '<div class="lc"><img alt="" src="' + v + '"></div>' + lt;
+  if (v === "raw") return '<div class="lc raw"><img alt="" src="' + logoSrc(h) + '&r=1"></div>' + lt;
+  return '<div class="lc"><img alt="" crossorigin="anonymous" data-h="' + esc(h) + '" src="' + logoSrc(h) + '" onload="logoOk(this)" onerror="logoNo(this)"></div>' + lt;
+}
 function defSites() {
   return [
     { t: "YouTube", u: "https://www.youtube.com/tv", s: "youtube.com", c: "#c0261c" },
@@ -283,12 +325,12 @@ SCREENS.home = function () {
   return {
     html: function () {
       var top = [["search", T("Ara", "Search")], ["live", T("Canlı TV", "Live TV")], ["radio", T("Radyo", "Radio")], ["games", T("Oyunlar", "Games")], ["settings", T("Ayarlar", "Settings")]];
-      var h = '<div class="logo">Perde</div><div class="bar" style="left:' + (st.lang === "en" ? 352 : 330) + 'px">' + bar(top) + '</div><div class="clk" id="clk">' + clockHtml() + "</div>";
+      var h = '<div class="logo">Perde TV</div><div class="bar" style="left:' + (st.lang === "en" ? 352 : 330) + 'px">' + bar(top) + '</div><div class="clk" id="clk">' + clockHtml() + "</div>";
       h += '<div class="sc" style="top:112px;height:528px"><div class="st">' + T("Siteler", "Sites") + '</div><div class="grid">';
       var i, s, n = st.sites.length + 1;
       for (i = 0; i < n; i++) {
         s = st.sites[i];
-        h += '<div class="tw' + (i % 4 === 3 ? " l4" : "") + '"><div class="tile f' + (i === 0 ? " first" : "") + (s ? "" : " s") + '" data-id="s' + i + '" data-a="site" data-i="' + i + '" style="' + (s ? "background:" + s.c : "") + '">' + (s ? (logoHost(s.u) ? '<div class="lc"><img alt="" src="https://www.google.com/s2/favicons?sz=128&amp;domain=' + esc(logoHost(s.u)) + '" onload="logoOk(this)" onerror="logoNo(this)"></div><div class="lt">' + esc(s.t) + "</div>" : esc(s.t)) : '<span style="font-size:60px">+</span>') + "</div>";
+        h += '<div class="tw' + (i % 4 === 3 ? " l4" : "") + '"><div class="tile f' + (i === 0 ? " first" : "") + (s ? "" : " s") + '" data-id="s' + i + '" data-a="site" data-i="' + i + '" style="' + (s ? "background:" + s.c : "") + '">' + (s ? (logoHost(s.u) && logoHtml(logoHost(s.u), s.t) ? logoHtml(logoHost(s.u), s.t) : esc(s.t)) : '<span style="font-size:60px">+</span>') + "</div>";
         h += '<div class="sub m">' + esc(s ? (s.u === PIN ? T("Yapımcının sitesi", "Developer's site") : s.s) : T("Site ekle", "Add site")) + "</div></div>";
       }
       h += '</div><div class="st" style="margin-top:10px">' + T("Son açılanlar", "Recent") + "</div>";
@@ -463,7 +505,7 @@ SCREENS.settings = function () {
         ["reset", T("Siteleri sıfırla", "Reset sites"), ""], ["clear", T("Geçmişi sil", "Clear history"), ""], ["about", T("Hakkında ve desteklenen cihazlar", "About and supported devices"), ""]];
       var h = "<h1>" + T("Ayarlar", "Settings") + '</h1><div class="menu">', i;
       for (i = 0; i < R.length; i++) h += '<div class="row f s' + (i === 0 ? " first" : "") + '" data-id="o' + i + '" data-a="' + R[i][0] + '">' + R[i][1] + (R[i][2] ? (R[i][0] === "lang" ? R[i][2] : '<span class="v a">' + esc(R[i][2]) + "</span>") : "") + "</div>";
-      return h + '</div><div class="tip m">Perde Web ' + VER + "</div>";
+      return h + '</div><div class="tip m">Perde TV Web ' + VER + "</div>";
     },
     act: function (a) {
       if (a === "lang") go("lang");
@@ -484,7 +526,7 @@ SCREENS.lang = function () {
 SCREENS.about = function () {
   return {
     html: function () {
-      return "<h1>Perde Web " + VER + '</h1><div class="info"><h3>' + T("Desteklenen cihazlar", "Supported devices") + '</h3><p class="m">' +
+      return "<h1>Perde TV Web " + VER + '</h1><div class="info"><h3>' + T("Desteklenen cihazlar", "Supported devices") + '</h3><p class="m">' +
         T("Samsung (Tizen), LG (webOS) ve tarayıcısı olan diğer akıllı televizyonlar. Televizyonun internet tarayıcısında açılır, kurulum gerekmez. Android televizyon ve TV kutularında tam sürüm Perde'yi kur: reklam engelleme, telefon kumandası ve uygulama yöneticisi yalnızca orada var.",
           "Samsung (Tizen), LG (webOS) and other smart TVs with a web browser. Opens in the TV's browser, nothing to install. On Android TVs and boxes install full Perde: ad blocking, the phone remote and the app manager are only there.") +
         "</p><h3>" + T("Kumanda", "Remote") + '</h3><p class="m">' + T("Oklar gezinir, ENTER seçer, basılı tutmak kaldırır veya favoriye ekler. Geri tuşu önceki ekrana döner.", "Arrows move, ENTER selects, holding it removes or adds a favorite. Back returns to the previous screen.") +
