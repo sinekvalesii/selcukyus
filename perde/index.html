@@ -70,6 +70,7 @@ section.block{padding-top:100px;padding-top:clamp(64px,9vw,112px)}
       <a href="#ozellikler">Özellikler</a>
       <a href="#kumanda">Telefon kumandası</a>
       <a href="#uyumluluk">Uyumluluk</a>
+      <a href="#samsung-lg">Samsung ve LG</a>
       <a href="#kurulum">Kurulum</a>
       <a href="#sss">Sorular</a>
     </nav>
@@ -128,6 +129,7 @@ section.block{padding-top:100px;padding-top:clamp(64px,9vw,112px)}
     <div class="cta">
       <a class="btn pri" href="Perde-1.4.apk" download data-dl><svg viewBox="0 0 20 20"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg><span>APK'yı indir</span></a>
       <a class="btn sec" href="#ozellikler">Neler yapıyor?</a>
+      <a class="btn sec" href="#samsung-lg">Samsung veya LG mi?</a>
     </div>
     <div class="facts">
       <span><b>Android 5.0</b> ve üzeri</span>
@@ -265,9 +267,21 @@ section.block{padding-top:100px;padding-top:clamp(64px,9vw,112px)}
 </style>
 <section class="block gut" id="uyumluluk">
   <div class="wrap">
-    <h2>Hangi televizyonlarda? <span>Çoğunda.</span></h2>
-    <p class="intro">Android 5.0 ve üzerindeki televizyonlarda ve TV kutularında çalışır. Android 7.0 kullanan, düşük donanımlı bir televizyonda denendi.</p>
+    <h2>Hangi televizyonlarda? <span>Neredeyse hepsinde.</span></h2>
+    <p class="intro">Android televizyonlarda ve TV kutularında tam sürüm Perde çalışır; Android 7.0 kullanan, düşük donanımlı bir televizyonda denendi. Samsung, LG ve tarayıcısı olan diğer akıllı televizyonlarda Perde Web açılır.</p>
     <div class="compat">
+      <div class="c-box info">
+        <h3>Desteklenen cihazlar</h3>
+        <div class="dev">
+          <div class="dr"><b>Android TV ve Google TV</b><span>Awox, Sunny, TCL, Sony, Philips, Xiaomi, Vestel'in Android modelleri ve benzerleri</span><i class="ok">Perde · tam sürüm</i></div>
+          <div class="dr"><b>Android TV kutuları</b><span>Mi Box, Xiaomi TV Stick, Google TV'li Chromecast ve diğer Android kutular</span><i class="ok">Perde · tam sürüm</i></div>
+          <div class="dr"><b>Amazon Fire TV</b><span>Fire TV Stick ve Fire TV; APK kurulabilir, henüz denenmedi</span><i class="ok">Perde · tam sürüm</i></div>
+          <div class="dr"><b>Samsung (Tizen)</b><span>Televizyonun internet tarayıcısında açılır, kurulum gerekmez</span><i class="web">Perde Web</i></div>
+          <div class="dr"><b>LG (webOS)</b><span>Tarayıcıda açılır; geliştirici modu kullananlar uygulama olarak da kurabilir</span><i class="web">Perde Web</i></div>
+          <div class="dr"><b>Diğer akıllı televizyonlar</b><span>Hisense VIDAA, Vestel, Panasonic ve tarayıcısı olan diğerleri; henüz denenmedi</span><i class="web">Perde Web</i></div>
+          <div class="dr"><b>Desteklenmez</b><span>Apple TV, tarayıcısı olmayan televizyonlar, Android 4.4 ve öncesi</span><i class="no">Yok</i></div>
+        </div>
+      </div>
       <div class="c-box">
         <h3>Android sürümleri</h3>
         <div class="vers" id="vers"></div>
@@ -293,6 +307,52 @@ section.block{padding-top:100px;padding-top:clamp(64px,9vw,112px)}
           <div class="full"><dt>İstediği izinler</dt><dd>İnternet · Ağ ve Wi-Fi durumu · Ekranı açık tutma (video ve radyo için) · Bluetooth durumu (eşleme kısayolu için)</dd></div>
           <div class="full"><dt>SHA-256 (dosyanın değişmediğini doğrulamak için)</dt><dd><code data-sha>021024e2b657cc39b831ab679753bdb0849e80b50ca5df0f5fea43fdfc44bbbe</code></dd></div>
         </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dev .dr{display:flex;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.dev .dr:first-child{border-top:0;padding-top:2px}
+.dev b{flex:none;width:230px;font-size:16px}
+.dev span{flex:1;min-width:0;color:var(--mute);font-size:15px;padding-right:12px}
+.dev i{flex:none;font-style:normal;font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+.dev i.ok{background:rgba(48,209,88,.14);color:#30d158}.dev i.web{background:rgba(77,163,255,.16);color:#6cb4ff}.dev i.no{background:var(--card-2);color:var(--mute)}
+@media (max-width:640px){.dev .dr{flex-wrap:wrap}.dev b{width:100%;margin-bottom:4px}.dev span{flex-basis:100%;margin-bottom:8px}}
+.webb{display:flex;flex-wrap:wrap;margin:28px -8px 0}
+.webb .c-box p{color:var(--mute);margin:0 0 12px}
+.addr{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:18px;font-weight:600;background:var(--card-2);padding:10px 14px;border-radius:12px;margin:4px 0 16px;word-break:break-all;color:var(--ink)}
+.webb .btn{margin:4px 10px 4px 0}
+</style>
+<section class="block gut" id="samsung-lg">
+  <div class="wrap">
+    <h2>Samsung ve LG için <span>Perde Web.</span></h2>
+    <p class="intro">Samsung ve LG televizyonlar APK kurmaz. Perde Web, televizyonun kendi tarayıcısında açılır; indirme ve kurulum gerekmez.</p>
+    <div class="webb">
+      <div class="c-box">
+        <h3>Nasıl açılır?</h3>
+        <p>Televizyonda İnternet ya da Web Browser uygulamasını aç ve şu adresi yaz:</p>
+        <span class="addr">sinekvalesii.github.io/selcukyus/perde/tv</span>
+        <p>Açılınca sayfayı yer imlerine ekle; bir dahaki sefere tek tuşla gelir.</p>
+        <a class="btn pri" href="tv/">Perde Web'i aç</a>
+      </div>
+      <div class="c-box">
+        <h3>Neler var?</h3>
+        <ul class="list">
+          <li>Site kısayolları, arama ve geçmiş</li>
+          <li>Canlı TV: 23 kanalın resmi yayınları</li>
+          <li>Radyo ve favoriler</li>
+          <li>Beş oyun: Gaz Kesme, Tuğla Kırma, Mısır Avı, Hafıza Kartları, Sayı Bulmaca</li>
+          <li>Türkçe ve İngilizce, beş görünüm</li>
+        </ul>
+        <p>Reklam engelleme, telefon kumandası, hafif oynatıcı ve uygulama yöneticisi yalnızca Android sürümünde var; Samsung ve LG buna izin vermiyor.</p>
+      </div>
+      <div class="c-box info">
+        <h3>LG için uygulama paketi (ileri düzey)</h3>
+        <p>LG Geliştirici Modu açık olan ve bilgisayarı olanlar Perde'yi uygulama olarak kurabilir. Geliştirici Modu oturumu 50 saatte bir yenilenmezse uygulama kalkar; çoğu kişi için tarayıcıdan açmak daha kolaydır.</p>
+        <a class="btn sec" href="Perde-LG-webOS-1.4.ipk" download>LG paketini indir (.ipk)</a>
+        <p style="margin-top:12px;font-size:13px">SHA-256: <code style="word-break:break-all">8f4d62bb675cdad36d0e4ae8865cd9d6213b00de3a529aa751ccb48a144edc13</code></p>
       </div>
     </div>
   </div>
@@ -421,6 +481,7 @@ footer a:hover{text-decoration:underline}
     ["Kurarken \"güvenli değil\" uyarısı çıkarsa?", "Android, mağaza dışından gelen her uygulama için uyarı gösterir. Dosyayı yalnızca bu sayfadan indir; kurduktan sonra \"Bilinmeyen kaynaklar\" iznini yeniden kapat. İstersen dosyanın SHA-256 değerini yukarıdaki uygulama bilgileriyle karşılaştırabilirsin."],
     ["YouTube açılmıyor, ne yapmalıyım?", "Bazı eski televizyonların web motoru YouTube için yetersiz kalır ve güncellenemez. Bu durumda reklamsız ve web motoru gerektirmeyen SmartTube uygulamasını kur; Perde onu bulur ve YouTube kutusundan açar. Kurana kadar televizyondaki YouTube uygulamasını kullanabilirsin."],
     ["Bir site açılmadı, \"seni korumak için açılmadı\" dedi.", "Perde, engellenmiş, taşınmış ya da başka bir sitenin taklidi olabilecek adresleri açmaz. Önce televizyonun tarih ve saatini kontrol et; doğruysa sorun sitenin kendisindedir."],
+    ["Samsung ya da LG televizyonum var, ne yapmalıyım?", "Bu televizyonlar APK kurmaz. Televizyonun tarayıcısında sinekvalesii.github.io/selcukyus/perde/tv adresini aç: Perde Web kurulum gerektirmez. Samsung, dışarıdan uygulama kurmayı yalnızca televizyona özel geliştirici sertifikasıyla izin verdiği için Samsung paketi yayınlanamıyor."],
     ["Telefon kumandası için uygulama gerekiyor mu?", "Hayır. Telefon ve televizyon aynı Wi-Fi ağındayken karekodu okutman yeterli; kumanda telefonun tarayıcısında açılır."],
     ["Güncelleme nasıl yapılır?", "Yeni sürümü indirip eskisini silmeden üzerine kur. Kısayolların, favorilerin ve ayarların korunur."],
     ["Televizyonumdaki Chrome'u silebilir miyim?", "Silme ve güncel tut. Android 7 ve benzeri sürümlerde uygulamalar web motorunu çoğunlukla Chrome'dan alır."]
