@@ -63,14 +63,14 @@ canvas{position:absolute;left:0;top:0}
 <script>
 (function () {
 "use strict";
-var VER = "1.8", PIN = "https://sinekvalesii.github.io/selcukyus/";
+var VER = "1.9", PIN = "https://sinekvalesii.github.io/selcukyus/";
 var stage = document.getElementById("stage"), scr = document.getElementById("scr");
 
 // --------------------------------------------------------------- kayit
 function load(k, d) { try { var v = window.localStorage.getItem("perde." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
 function save(k, v) { try { window.localStorage.setItem("perde." + k, JSON.stringify(v)); } catch (e) { /* kayit yok */ } }
 var nav = (navigator.language || "tr").toLowerCase();
-var st = { lang: load("lang", nav.indexOf("tr") === 0 ? "tr" : "en"), theme: load("theme", 0), engine: load("engine", 0), sites: load("sites", null), recent: load("recent", []), radios: load("radios", []), tvs: load("tvs", []), best: load("best", {}) };
+var st = { lang: load("lang", nav.indexOf("tr") === 0 ? "tr" : "en"), theme: load("theme", 0), engine: load("engine", 0), fit: load("fit", 100), sites: load("sites", null), recent: load("recent", []), radios: load("radios", []), tvs: load("tvs", []), best: load("best", {}) };
 function T(tr, en) { return st.lang === "en" ? en : tr; }
 
 function logoHost(u) {
@@ -163,7 +163,7 @@ function host(u) { var m = /^https?:\/\/([^\/?#:]+)/i.exec(u || ""); var h = m ?
 var toastT;
 function toast(s) { var e = document.getElementById("toast"); e.firstChild.textContent = s; e.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(function () { e.style.display = "none"; }, 3200); }
 function fit() {
-  var w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 1280, h / 720);
+  var w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 1280, h / 720) * (st && st.fit ? st.fit / 100 : 1);
   var tf = "scale(" + k + ")"; stage.style.webkitTransform = tf; stage.style.transform = tf;
   stage.style.left = Math.round((w - 1280 * k) / 2) + "px"; stage.style.top = Math.round((h - 720 * k) / 2) + "px";
 }
@@ -512,7 +512,7 @@ SCREENS.games = function () {
 SCREENS.settings = function () {
   return {
     html: function () {
-      var R = [["lang", T("Dil", "Language"), flag(st.lang === "en", 30)], ["theme", T("Görünüm", "Appearance"), T(th().n[0], th().n[1])], ["engine", T("Arama motoru", "Search engine"), ENG[st.engine % ENG.length][0]],
+      var R = [["lang", T("Dil", "Language"), flag(st.lang === "en", 30)], ["theme", T("Görünüm", "Appearance"), T(th().n[0], th().n[1])], ["engine", T("Arama motoru", "Search engine"), ENG[st.engine % ENG.length][0]], ["fit", T("Ekran boyutu", "Screen size"), "%" + st.fit],
         ["reset", T("Siteleri sıfırla", "Reset sites"), ""], ["clear", T("Geçmişi sil", "Clear history"), ""], ["about", T("Hakkında ve desteklenen cihazlar", "About and supported devices"), ""]];
       var h = "<h1>" + T("Ayarlar", "Settings") + '</h1><div class="menu">', i;
       for (i = 0; i < R.length; i++) h += '<div class="row f s' + (i === 0 ? " first" : "") + '" data-id="o' + i + '" data-a="' + R[i][0] + '">' + R[i][1] + (R[i][2] ? (R[i][0] === "lang" ? R[i][2] : '<span class="v a">' + esc(R[i][2]) + "</span>") : "") + "</div>";
@@ -521,6 +521,7 @@ SCREENS.settings = function () {
     act: function (a) {
       if (a === "lang") go("lang");
       else if (a === "theme") { st.theme = (st.theme + 1) % THEMES.length; save("theme", st.theme); applyTheme(); redraw(); }
+      else if (a === "fit") { st.fit = st.fit <= 86 ? 100 : st.fit - 3; save("fit", st.fit); fit(); redraw(); }
       else if (a === "engine") { st.engine = (st.engine + 1) % ENG.length; save("engine", st.engine); redraw(); }
       else if (a === "reset") { st.sites = defSites(); save("sites", st.sites); toast(T("Siteler varsayılana döndü", "Sites reset")); }
       else if (a === "clear") { st.recent = []; save("recent", []); toast(T("Geçmiş silindi", "History cleared")); }
