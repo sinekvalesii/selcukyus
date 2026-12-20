@@ -63,7 +63,7 @@ canvas{position:absolute;left:0;top:0}
 <script>
 (function () {
 "use strict";
-var VER = "1.7", PIN = "https://sinekvalesii.github.io/selcukyus/";
+var VER = "1.8", PIN = "https://sinekvalesii.github.io/selcukyus/";
 var stage = document.getElementById("stage"), scr = document.getElementById("scr");
 
 // --------------------------------------------------------------- kayit
@@ -349,7 +349,7 @@ SCREENS.home = function () {
     focus: function (el) {
       var a = el.getAttribute("data-a"), t = document.getElementById("tip");
       if (!t) return;
-      t.textContent = a === "site" && st.sites[+el.getAttribute("data-i")] ? (st.sites[+el.getAttribute("data-i")].u === PIN ? T("ENTER: aç   •   Kalıcı site", "ENTER: open   •   Permanent site") : T("ENTER: aç   •   ENTER basılı: kaldır", "ENTER: open   •   Hold ENTER: remove"))
+      t.textContent = a === "site" && st.sites[+el.getAttribute("data-i")] ? (st.sites[+el.getAttribute("data-i")].u === PIN ? T("ENTER: aç   •   ENTER basılı: taşı", "ENTER: open   •   Hold ENTER: move") : T("ENTER: aç   •   ENTER basılı: taşı veya kaldır", "ENTER: open   •   Hold ENTER: move or remove"))
         : a === "maker" ? T("ENTER: yapımcının sitesini aç", "ENTER: open the developer's site") : station ? T("Çalıyor: ", "Playing: ") + station.t : T("Geri tuşu bir önceki ekrana döner", "Back returns to the previous screen");
     },
     enter: function () { tick = setInterval(function () { var c = document.getElementById("clk"); if (c) c.innerHTML = clockHtml(); }, 15000); },
@@ -359,7 +359,7 @@ SCREENS.home = function () {
       if (a === "site") {
         var s = st.sites[i];
         if (!s) { go("input", "add"); return; }
-        if (hold) { if (s.u === PIN) toast(T("Bu site kalıcıdır, kaldırılamaz", "This site is permanent and can't be removed")); else go("confirm", i); return; }
+        if (hold) { go("confirm", i); return; }
         openUrl(s.u, s.t);
       } else if (a === "recent") { if (hold) { st.recent.splice(i, 1); save("recent", st.recent); redraw(); } else openUrl(st.recent[i].u, st.recent[i].t); }
       else if (a === "clear") { st.recent = []; save("recent", []); toast(T("Geçmiş silindi", "History cleared")); redraw(); }
@@ -371,11 +371,22 @@ SCREENS.home = function () {
 };
 
 SCREENS.confirm = function (i) {
+  var pin = st.sites[i] && st.sites[i].u === PIN;
   return {
     html: function () {
-      return "<h1>" + esc(st.sites[i].t) + '</h1><div class="info m" style="top:130px">' + T("Ana ekrandan kaldırılsın mı?", "Remove from the home screen?") + '</div><div class="ab" style="left:64px;top:220px"><span class="btn f s first" data-a="no">' + T("Vazgeç", "Cancel") + '</span><span class="btn f s" data-a="yes">' + T("Kaldır", "Remove") + "</span></div>";
+      return "<h1>" + esc(st.sites[i].t) + '</h1><div class="info m" style="top:130px">' + (pin ? T("Kalıcı site: kaldırılamaz, yeri değiştirilebilir", "Permanent site: can't be removed, can be moved") : T("Ne yapılsın?", "What would you like to do?")) + "   •   " + T("Sıra", "Position") + " " + (i + 1) + "/" + st.sites.length +
+        '</div><div class="ab" style="left:64px;top:220px"><span class="btn f s first" data-a="no" data-id="cn">' + T("Vazgeç", "Cancel") + '</span><span class="btn f s" data-a="left" data-id="ml">' + T("Sola taşı", "Move left") + '</span><span class="btn f s" data-a="right" data-id="mr">' + T("Sağa taşı", "Move right") + "</span>" +
+        (pin ? "" : '<span class="btn f s" data-a="yes" data-id="rm">' + T("Kaldır", "Remove") + "</span>") + "</div>";
     },
-    act: function (a) { if (a === "yes") { st.sites.splice(i, 1); save("sites", st.sites); toast(T("Ana ekrandan kaldırıldı", "Removed from home")); } back(); }
+    act: function (a) {
+      if (a === "left" || a === "right") {
+        var j = i + (a === "left" ? -1 : 1);
+        if (j < 0 || j >= st.sites.length) { toast(a === "left" ? T("Zaten en başta", "Already first") : T("Zaten en sonda", "Already last")); return; }
+        var t = st.sites[i]; st.sites[i] = st.sites[j]; st.sites[j] = t; save("sites", st.sites); stack[stack.length - 1].a = j; redraw(); return;
+      }
+      if (a === "yes" && !pin) { st.sites.splice(i, 1); save("sites", st.sites); toast(T("Ana ekrandan kaldırıldı", "Removed from home")); }
+      back();
+    }
   };
 };
 
