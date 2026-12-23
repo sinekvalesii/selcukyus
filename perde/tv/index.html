@@ -63,7 +63,7 @@ canvas{position:absolute;left:0;top:0}
 <script>
 (function () {
 "use strict";
-var VER = "1.9", PIN = "https://sinekvalesii.github.io/selcukyus/";
+var VER = "2.0", PIN = "https://sinekvalesii.github.io/selcukyus/";
 var stage = document.getElementById("stage"), scr = document.getElementById("scr");
 
 // --------------------------------------------------------------- kayit
@@ -126,7 +126,6 @@ function logoHtml(h, title) {
 function defSites() {
   return [
     { t: "YouTube", u: "https://www.youtube.com/tv", s: "youtube.com", c: "#c0261c" },
-    { t: "selcukyus", u: PIN, s: "", c: "#1f5fbf" },
     { t: "Netflix", u: "https://www.netflix.com/", s: "netflix.com", c: "#8e1620" },
     { t: "HBO Max", u: "https://play.hbomax.com/", s: "hbomax.com", c: "#5a35a8" },
     { t: "Prime Video", u: "https://www.primevideo.com/", s: "primevideo.com", c: "#0b5c8a" },
@@ -138,7 +137,8 @@ function defSites() {
   ];
 }
 if (!st.sites || !st.sites.length) st.sites = defSites();
-(function () { for (var i = 0; i < st.sites.length; i++) if (st.sites[i].u === PIN) return; st.sites.splice(1, 0, { t: "selcukyus", u: PIN, s: "", c: "#1f5fbf" }); })();
+/* 2.0: yapimcinin sitesi ana ekranda degil, Ayarlar > Hakkinda bolumunde */
+(function () { if (load("v20", false)) return; for (var i = st.sites.length - 1; i >= 0; i--) if (st.sites[i].u === PIN) st.sites.splice(i, 1); save("sites", st.sites); save("v20", true); })();
 save("sites", st.sites);
 
 var THEMES = [
@@ -512,7 +512,7 @@ SCREENS.games = function () {
 SCREENS.settings = function () {
   return {
     html: function () {
-      var R = [["lang", T("Dil", "Language"), flag(st.lang === "en", 30)], ["theme", T("Görünüm", "Appearance"), T(th().n[0], th().n[1])], ["engine", T("Arama motoru", "Search engine"), ENG[st.engine % ENG.length][0]], ["fit", T("Ekran boyutu", "Screen size"), "%" + st.fit],
+      var R = [["lang", T("Dil", "Language"), flag(st.lang === "en", 30)], ["theme", T("Görünüm", "Appearance"), T(th().n[0], th().n[1])], ["engine", T("Arama motoru", "Search engine"), ENG[st.engine % ENG.length][0]], ["fit", T("Ekran boyutu", "Screen size"), "%" + st.fit], ["dev", T("Yapımcı", "Developer"), "selcukyus"],
         ["reset", T("Siteleri sıfırla", "Reset sites"), ""], ["clear", T("Geçmişi sil", "Clear history"), ""], ["about", T("Hakkında ve desteklenen cihazlar", "About and supported devices"), ""]];
       var h = "<h1>" + T("Ayarlar", "Settings") + '</h1><div class="menu">', i;
       for (i = 0; i < R.length; i++) h += '<div class="row f s' + (i === 0 ? " first" : "") + '" data-id="o' + i + '" data-a="' + R[i][0] + '">' + R[i][1] + (R[i][2] ? (R[i][0] === "lang" ? R[i][2] : '<span class="v a">' + esc(R[i][2]) + "</span>") : "") + "</div>";
@@ -521,6 +521,7 @@ SCREENS.settings = function () {
     act: function (a) {
       if (a === "lang") go("lang");
       else if (a === "theme") { st.theme = (st.theme + 1) % THEMES.length; save("theme", st.theme); applyTheme(); redraw(); }
+      else if (a === "dev") { openUrl(PIN, false); }
       else if (a === "fit") { st.fit = st.fit <= 86 ? 100 : st.fit - 3; save("fit", st.fit); fit(); redraw(); }
       else if (a === "engine") { st.engine = (st.engine + 1) % ENG.length; save("engine", st.engine); redraw(); }
       else if (a === "reset") { st.sites = defSites(); save("sites", st.sites); toast(T("Siteler varsayılana döndü", "Sites reset")); }
