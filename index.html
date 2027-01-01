@@ -367,6 +367,7 @@ html.lite *{transition:none!important}
    SİTE VERİSİ — siteyi güncellemek için yalnızca bu bölümü düzenle.
    - Yeni projeyi `projects` listesinin EN BAŞINA ekle (en yeni en üstte).
    - `url` doluysa proje YAYINDA, boşsa YAKINDA görünür.
+   - `soon: true`: tanıtım sayfası hazır ama ürün çıkmadı; YAKINDA görünür, sayfası yine açılır. Çıkınca satırı sil.
    - `store`: isteğe bağlı mağaza bağlantısı (Google Play). Doluysa detayda ayrı bir "Google Play'de aç" düğmesi çıkar.
    - `platform`: panoda yazan platform metni.
    - `lang: "en"`: İngilizce adlarda büyük harfi İngilizce yazar (WIN, İ değil).
@@ -376,6 +377,20 @@ const SITE_DATA = {
   github: "https://github.com/sinekvalesii",
 
   projects: [
+    {
+      title: "Deli Çoruh",
+      platform: "Android oyunu",
+      categories: ["android", "oyun"],
+      tagline: "Çoruh Nehri'nde Türkçe 3B nehir oyunu.",
+      about: "Rafting botu, kano, jet bot ya da Çoruh kayığıyla kanyondan in. Slalom, yarış, selde kurtarma ve gece takibi. Google Play'e hazırlanıyor; filmi ve oyun içi görüntüleri sayfasında.",
+      highlights: [
+        "Sekiz senaryo: İspir'den Borçka'ya",
+        "Dört tekne, sekiz tarihî kuşam, 199 bayrak",
+        "Her gün yeni parkur ve görevler"
+      ],
+      soon: true,
+      url: "https://sinekvalesii.github.io/selcukyus/delicoruh/"
+    },
     {
       title: "Perde TV",
       platform: "Android TV",
@@ -546,7 +561,7 @@ const SITE_DATA = {
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const live = (p) => Boolean(p.url && p.url.trim());
+  const live = (p) => Boolean(p.url && p.url.trim() && !p.soon);
   const up = (s) => s.toLocaleUpperCase("tr-TR");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Eski ya da zayıf TV tarayıcılarında harf çevirme kapalı, görünüm sade */
@@ -566,7 +581,8 @@ const SITE_DATA = {
     { id: "web", label: "Web" },
     { id: "android", label: "Android" },
     { id: "arac", label: "Araçlar" },
-    { id: "egitim", label: "Eğitim" }
+    { id: "egitim", label: "Eğitim" },
+    { id: "oyun", label: "Oyun" }
   ];
   let active = "all";
   let flipToken = 0;
@@ -716,11 +732,11 @@ const SITE_DATA = {
 
     const actions = document.createElement("div");
     actions.className = "actions";
-    if (isLive) {
+    if (isLive || p.soon) {
       const a = document.createElement("a");
       a.className = "btn pri"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
       const arrow = '<svg viewBox="0 0 16 16"><path d="M4 12 12 4M6 4h6v6"/></svg>';
-      a.innerHTML = (p.store ? "Siteyi aç " : "Projeyi aç ") + arrow;
+      a.innerHTML = (p.soon ? "Tanıtımı aç " : p.store ? "Siteyi aç " : "Projeyi aç ") + arrow;
       add(actions, a);
       if (p.store) {
         const g = document.createElement("a");
@@ -742,7 +758,7 @@ const SITE_DATA = {
 
     const right = document.createElement("div");
     const h = document.createElement("span"); h.className = "lbl";
-    h.textContent = isLive ? "Öne çıkanlar" : "Hedeflenenler";
+    h.textContent = isLive || p.soon ? "Öne çıkanlar" : "Hedeflenenler";
     const ul = document.createElement("ul"); ul.className = "hl";
     p.highlights.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
     add(right, h, ul);

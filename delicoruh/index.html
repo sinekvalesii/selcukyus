@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deli Çoruh</title>
+<meta name="description" content="Çoruh Nehri'nde geçen Türkçe 3B nehir oyunu. Rafting botu, kano, jet bot ya da Çoruh kayığıyla kanyondan in. Android için yakında.">
+<meta name="theme-color" content="#062f36">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge.png">
+<link rel="canonical" href="https://sinekvalesii.github.io/selcukyus/delicoruh/">
+<meta property="og:title" content="Deli Çoruh">
+<meta property="og:description" content="Çoruh Nehri'nde geçen Türkçe 3B nehir oyunu.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://sinekvalesii.github.io/selcukyus/delicoruh/">
+<meta property="og:image" content="https://sinekvalesii.github.io/selcukyus/delicoruh/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Yerleşim: nehrin akışı. Açılışta logo ve dikey film, altında duraktan durağa inen nehir, sonra tekneler ve kuşamlar. Renkler oyunun kendisinden: derin su, köpük, can yeleği, akçe sarısı. Eski TV tarayıcıları için yerleşim flexbox. */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(f/barlow-condensed-latin-ext-800-italic.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(f/barlow-condensed-latin-800-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(f/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(f/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--su:#062f36;--su2:#0c464e;--kopuk:#f1f4ee;--yelek:#ff5a1f;--sari:#ffc233;--soluk:#b9cdca;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#062f36;scroll-behavior:smooth}
+body{margin:0;background:#062f36;color:#f1f4ee;font:400 17px/1.55 "Barlow",Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+img,video{display:block;max-width:100%}img{height:auto}
+a{color:inherit}button{font:inherit;border:0;cursor:pointer}
+:focus{outline:3px solid #ffc233;outline-offset:3px}:focus:not(:focus-visible){outline:none}
+.ic{max-width:1160px;margin:0 auto;padding-left:20px;padding-right:20px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h2{font:700 46px/1.04 "Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(34px,5vw,54px);letter-spacing:-.005em}
+h3{font:700 27px/1.08 "Barlow Condensed","Arial Narrow",sans-serif}
+.alt{margin-top:12px;max-width:56ch;color:#b9cdca;font-size:18px}
+.dug{display:inline-block;min-height:54px;padding:13px 24px;border-radius:8px;font:700 21px/28px "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}
+.dug.ana{background:#ff5a1f;color:#1c0800}.dug.iki{background:#0c464e;color:#f1f4ee}
+.dug.bekle{background:#ffc233;color:#2a1a00}
+a.dug:hover,button.dug:hover{filter:brightness(1.1)}
+
+.ac{display:flex;min-height:640px;min-height:min(100vh,860px)}
+.sol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:26px 48px 52px 20px;padding-left:max(20px,calc((100vw - 1160px)/2 + 20px))}
+.don{font:600 18px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#b9cdca;text-decoration:none;padding:12px 0}.don:hover{color:#fff}
+.logo{font:italic 800 200px/.78 "Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(104px,17vw,250px);letter-spacing:-.02em}
+.logo span{display:block;letter-spacing:0;font-size:.46em;line-height:1;margin-bottom:.02em}
+.soz{margin-top:58px;font-size:22px;line-height:1.4;max-width:30ch}
+.dugler{display:flex;flex-wrap:wrap;margin:22px 0 0 -10px}.dugler>*{margin:10px 0 0 10px}
+.bil{margin-top:20px;color:#b9cdca;font-size:16px}
+.film{flex:0 0 40%;width:40%;position:relative;background:#03161a}
+.film video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.film button{position:absolute;right:16px;bottom:16px;min-height:48px;padding:0 18px;border-radius:8px;background:rgba(3,22,26,.82);color:#f1f4ee;font:600 19px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+.film p{position:absolute;left:16px;bottom:16px;max-width:15em;font-size:14px;line-height:1.35;text-shadow:0 1px 6px #000,0 0 2px #000}
+
+.nehir{position:relative;padding-top:96px}
+.duraklar{position:relative;margin-top:36px}
+#akis{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.durak{position:relative;display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.durak img{width:45%;border-radius:10px}.durak .yazi{width:41%}
+.durak:nth-child(even){flex-direction:row-reverse}
+.durak h3{font-size:38px;font-size:clamp(30px,3.4vw,42px)}.yer{color:#ffc233;font-weight:600;margin:5px 0 9px}
+.durak .yazi p:last-child{font-size:18px;color:#dde6e2}
+.ekle{margin-top:22px;font-size:18px;color:#b9cdca;max-width:64ch}.ekle b{color:#f1f4ee}
+
+.tekne{background:#f1f4ee;color:#062f36;margin-top:100px;padding:80px 0 84px}
+.tekne .alt{color:#31575c}
+.tl{display:flex;flex-wrap:wrap;margin:30px -16px 0}.tl li{width:25%;padding:18px 16px 0;display:flex;flex-direction:column}
+.tl p{margin:7px 0 14px;font-size:16px;color:#31575c;flex:1 0 auto}.tl h3{font-size:30px}
+.olcu{margin-top:9px;font-weight:600;font-size:15px}.olcu i{display:block;height:9px;margin-top:3px;border-radius:5px;background:#cfdcd6;overflow:hidden}.olcu b{display:block;height:100%;background:#ff5a1f}
+
+.kusam{padding-top:88px}
+.kl{display:flex;flex-wrap:wrap;margin:22px -9px 0}.kl li{width:25%;padding:18px 9px 0}
+.kl img{width:100%;border-radius:10px;margin-bottom:11px}.kl h3{font-size:24px}.kl p{color:#b9cdca;font-size:16px}
+
+.hergun{margin-top:96px;background:#0c464e;padding:78px 0}
+.hg{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}.hg>div{width:36%}.hg>ul{width:56%}
+.hg li{display:flex;align-items:center;padding:17px 0;border-bottom:1px solid rgba(241,244,238,.18)}.hg li:last-child{border:0}
+.hg li b{flex:0 0 118px;font:700 46px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#ffc233}.hg li span{flex:1 1 0;min-width:0;font-size:18px}
+
+.son{position:relative;background:#03161a url(g/t_serbest.jpg) center 62%/cover;text-align:center}
+.son::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(3,30,36,.72)}
+.son .ic{position:relative;padding-top:104px;padding-bottom:108px}.son .alt{margin:14px auto 28px;color:#f1f4ee}
+footer{background:#03161a;color:#b9cdca;font-size:15px}footer .ic{padding-top:24px;padding-bottom:30px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between}footer span{margin:3px 18px 3px 0}footer a{color:#f1f4ee}
+
+@media(max-width:900px){
+.tl li,.kl li{width:50%}.hg>div,.hg>ul{width:100%}.hg>ul{margin-top:26px}
+}
+@media(max-width:760px){
+.ac{flex-direction:column-reverse;min-height:0}
+.sol{display:block;padding:0 20px 8px;flex:none;position:relative;z-index:1}.don{display:none}
+.film{width:100%;flex:none;height:118vw;max-height:76vh}
+.logo{position:relative;margin-top:-.34em;font-size:35vw;text-shadow:0 2px 26px rgba(3,22,26,.65)}.soz{margin-top:42px;font-size:20px}
+.film p{top:14px;top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;left:20px;font-size:13px}.film button{top:10px;top:calc(10px + env(safe-area-inset-top,0px));bottom:auto}
+.nehir{padding-top:76px}
+.durak,.durak:nth-child(even){display:block;padding:0 0 46px 46px}.durak img,.durak .yazi{width:100%}.durak .yazi{padding-top:14px}
+.tekne{margin-top:60px;padding:62px 0 66px}
+}
+@media(max-width:480px){.tl li{width:100%;padding-top:26px}.kl li{padding-top:20px}.kl h3{font-size:21px}.kl p{font-size:15px;line-height:1.35}.hg li b{flex-basis:92px;font-size:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="ac">
+<div class="sol">
+<a class="don" href="../">‹ selcukyus</a>
+<div>
+<h1 class="logo"><span>Deli</span>Çoruh</h1>
+<p class="soz">İspir'den Borçka'ya, Türkiye'nin en hırçın nehrinde küreğe asıl. Türkçe, 3B, telefonda dokunarak oynanır.</p>
+<div class="dugler"><span data-play></span><a class="dug iki" href="#nehir">Oyuna bak</a></div>
+<p class="bil">Ücretsiz. Android telefon için.</p>
+</div>
+</div>
+<div class="film">
+<video id="film" src="tanitim.mp4" poster="g/poster.jpg" muted loop playsinline preload="metadata" aria-label="Deli Çoruh tanıtım filmi"></video>
+<p>Tanıtım filmi. Aşağıdaki görüntüler oyunun içinden.</p>
+<button type="button" id="ses">Sesi aç</button>
+</div>
+</section>
+
+<main>
+<section class="nehir" id="nehir"><div class="ic">
+<h2>Her bölüm nehrin başka bir hâli</h2>
+<p class="alt">Slalom, yarış, kurtarma, kaçış. Sekiz senaryonun altısı burada; görüntülerin hepsi oyundan.</p>
+<ul class="duraklar" id="duraklar">
+<li class="durak"><img src="g/t_kapi.jpg" width="640" height="440" alt="Yusufeli Kapıları bölümünden oyun içi görüntü" loading="lazy"><div class="yazi"><h3>Yusufeli Kapıları</h3><p class="yer">Yusufeli, Artvin</p><p>Dar kanyonda slalom. Kapılar sıklaşır, su hızlanır; akıntı seni taşısın diye erken dönmen gerekir.</p></div></li>
+<li class="durak"><img src="g/t_bal.jpg" width="640" height="440" alt="Macahel Balı bölümünden oyun içi görüntü" loading="lazy"><div class="yazi"><h3>Macahel Balı</h3><p class="yer">Borçka, Artvin</p><p>Sandıkta on kavanoz bal var, akşam pazarına yetişecek. Her sert darbe bir kavanoz kırar.</p></div></li>
+<li class="durak"><img src="g/t_sel.jpg" width="640" height="440" alt="Selde Kurtarma bölümünden oyun içi görüntü" loading="lazy"><div class="yazi"><h3>Selde Kurtarma</h3><p class="yer">Arhavi yolu, Artvin</p><p>Su çamur akıyor, altı kişi kayalarda mahsur. Yanlarından geç, bota kendileri atlar.</p></div></li>
+<li class="durak"><img src="g/t_kupa.jpg" width="640" height="440" alt="Çoruh Kupası bölümünden oyun içi görüntü" loading="lazy"><div class="yazi"><h3>Çoruh Kupası</h3><p class="yer">1993 Dünya Şampiyonası parkuru</p><p>Üç rakibe karşı yarış. Hamleni düz suya sakla, dar yerde iç hattı kap.</p></div></li>
+<li class="durak"><img src="g/t_baraj.jpg" width="640" height="440" alt="Kapaklar Açıldı bölümünden oyun içi görüntü" loading="lazy"><div class="yazi"><h3>Kapaklar Açıldı</h3><p class="yer">Deriner Barajı altı, Artvin</p><p>Siren çaldı, savaklar açıldı. Arkandan dalga geliyor; kayaya takılırsan yetişir.</p></div></li>
+<li class="durak"><img src="g/t_gece.jpg" width="640" height="440" alt="Gece Takibi bölümünden oyun içi görüntü" loading="lazy"><div class="yazi"><h3>Gece Takibi</h3><p class="yer">Muratlı, Artvin</p><p>Elektrikle balık avlayan kaçakçıyı jet botla karanlıkta yakala. Attığı kütüklere dikkat.</p></div></li>
+</ul>
+<p class="ekle"><b>İlk Akıntı</b> sana küreği öğretir. <b>Serbest Akış</b>'ta süre ve ceza yok; vakti ve havayı sen seçersin, nehir götürür.</p>
+</div></section>
+
+<section class="tekne"><div class="ic">
+<h2>Dört tekne, dört ayrı sürüş</h2>
+<p class="alt">Gövde rengini, desenini ve ekibin yeleğini garajda sen seçersin. Direğe 199 bayraktan birini asarsın.</p>
+<ul class="tl"><li><h3>Rafting Botu</h3><p>Beş kişilik ekip. Ağır, dayanıklı, affedici.</p><div class="olcu"><span>Hız</span><i><b style="width:42%"></b></i></div><div class="olcu"><span>Dayanıklılık</span><i><b style="width:79%"></b></i></div><div class="olcu"><span>Çeviklik</span><i><b style="width:68%"></b></i></div></li><li><h3>Akarsu Kanosu</h3><p>Tek kişilik. Çevik ve hızlı ama narin.</p><div class="olcu"><span>Hız</span><i><b style="width:54%"></b></i></div><div class="olcu"><span>Dayanıklılık</span><i><b style="width:48%"></b></i></div><div class="olcu"><span>Çeviklik</span><i><b style="width:100%"></b></i></div></li><li><h3>Jet Bot</h3><p>Su jetli motor. Akıntıya karşı bile gider.</p><div class="olcu"><span>Hız</span><i><b style="width:100%"></b></i></div><div class="olcu"><span>Dayanıklılık</span><i><b style="width:67%"></b></i></div><div class="olcu"><span>Çeviklik</span><i><b style="width:62%"></b></i></div></li><li><h3>Çoruh Kayığı</h3><p>Artvin ile Batum arasında yük taşıyan ahşap kayıkların torunu. Çok sağlam, ağır döner.</p><div class="olcu"><span>Hız</span><i><b style="width:46%"></b></i></div><div class="olcu"><span>Dayanıklılık</span><i><b style="width:100%"></b></i></div><div class="olcu"><span>Çeviklik</span><i><b style="width:55%"></b></i></div></li></ul>
+</div></section>
+
+<section class="kusam"><div class="ic">
+<h2>Tekneni tarihten giydir</h2>
+<p class="alt">Kuşamlar teknenin görünüşünü baştan aşağı değiştirir: pruvası, yelkeni, kürekçilerinin kıyafeti.</p>
+<ul class="kl"><li><img src="g/k_viking.jpg" width="420" height="350" alt="Viking Uzun Gemisi" loading="lazy"><h3>Viking Uzun Gemisi</h3><p>İskandinavya, 9. yüzyıl</p></li><li><img src="g/k_caka.jpg" width="420" height="350" alt="Çaka Bey Çektirisi" loading="lazy"><h3>Çaka Bey Çektirisi</h3><p>İzmir, 1081</p></li><li><img src="g/k_kadirga.jpg" width="420" height="350" alt="Barbaros Kadırgası" loading="lazy"><h3>Barbaros Kadırgası</h3><p>Preveze, 1538</p></li><li><img src="g/k_korsan.jpg" width="420" height="350" alt="Korsan Gemisi" loading="lazy"><h3>Korsan Gemisi</h3><p>Karayipler, 17. yüzyıl</p></li><li><img src="g/k_ejder.jpg" width="420" height="350" alt="Ejder Kayığı" loading="lazy"><h3>Ejder Kayığı</h3><p>Çin, ejder kayığı şenliği</p></li><li><img src="g/k_firavun.jpg" width="420" height="350" alt="Firavun Kayığı" loading="lazy"><h3>Firavun Kayığı</h3><p>Nil, Antik Mısır</p></li><li><img src="g/k_gondol.jpg" width="420" height="350" alt="Venedik Gondolu" loading="lazy"><h3>Venedik Gondolu</h3><p>Venedik lagünü</p></li><li><img src="g/k_fener.jpg" width="420" height="350" alt="Fener Alayı" loading="lazy"><h3>Fener Alayı</h3><p>Yılbaşı Kupası ödülü</p></li></ul>
+</div></section>
+
+<section class="hergun"><div class="ic hg">
+<div><h2>Nehir her gün yeniden akar</h2><p class="alt">Bir kere bitirip bırakacağın oyun değil; her gün yeni parkur ve yeni görevler var.</p></div>
+<ul>
+<li><b>3</b><span>günlük görev. Üçünü de bitirince Tayfa Sandığı açılır.</span></li>
+<li><b>7</b><span>rakip takım. Hafta Sonu Kupası cuma açılır, pazar gecesi kapanır.</span></li>
+<li><b>8</b><span>özel gün kupası: 18 Mart, 23 Nisan, Kabotaj, 30 Ağustos, 29 Ekim ve ötesi.</span></li>
+<li><b>180</b><span>özel gün rozeti. Yalnız ücretsiz sandıklardan çıkar, satılmaz.</span></li>
+</ul>
+</div></section>
+
+<section class="son"><div class="ic"><h2>Kürekler hazır</h2><p class="alt" id="durum"></p><span data-play></span></div></section>
+</main>
+<footer><div class="ic"><span>Deli Çoruh. Yapım: <a href="https://sinekvalesii.github.io/selcukyus/">selcukyus</a>, 2027</span><span>Google Play, Google LLC'nin ticari markasıdır.</span></div></footer>
+
+<script>
+(function(){
+  /* OYUN HERKESE AÇILINCA: yayinda değerini true yap. Düğmeler Google Play'e bağlanır. */
+  var PLAY={yayinda:false,url:"https://play.google.com/store/apps/details?id=com.selcukyus.delicoruh"};
+  var i,k=document.querySelectorAll("[data-play]");
+  for(i=0;i<k.length;i++)k[i].innerHTML=PLAY.yayinda?'<a class="dug ana" href="'+PLAY.url+'" target="_blank" rel="noopener">Google Play\'den indir</a>':'<span class="dug bekle">Google Play\'de yakında</span>';
+  document.getElementById("durum").textContent=PLAY.yayinda?"Deli Çoruh Google Play'de. Ücretsiz indir, ilk akıntıya in.":"Deli Çoruh Google Play'e hazırlanıyor. Açıldığı gün indirme düğmesi burada olacak.";
+
+  var v=document.getElementById("film"),b=document.getElementById("ses");
+  var sakin=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function yaz(){b.textContent=v.paused?"Filmi oynat":v.muted?"Sesi aç":"Sesi kapat"}
+  function oyna(){var p=v.play();if(p&&p["catch"])p["catch"](yaz)}
+  b.onclick=function(){if(v.paused){v.muted=false;oyna()}else{v.muted=!v.muted;if(!v.muted)v.currentTime=0}yaz()};
+  v.onplay=v.onpause=v.onvolumechange=yaz;if(!sakin)oyna();yaz();
+
+  /* Duraklar arasında akan nehir: satır yüksekliklerine göre çizilir */
+  var L=document.getElementById("duraklar"),D=L.querySelectorAll(".durak"),s=null;
+  function ciz(){
+    if(s)L.removeChild(s);var N="http://www.w3.org/2000/svg",W=L.clientWidth,H=L.clientHeight,dar=window.innerWidth<=760,x=dar?15:W/2,a=dar?9:W*.022,d="M"+x+" "+(dar?0:-8),yy=dar?0:-8,g=1,i,y;
+    s=document.createElementNS(N,"svg");s.id="akis";s.setAttribute("aria-hidden","true");s.setAttribute("width",W);s.setAttribute("height",H);s.style.overflow="visible";
+    function yol(w,c){var p=document.createElementNS(N,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke",c);p.setAttribute("stroke-width",w);p.setAttribute("stroke-linecap","round");s.appendChild(p)}
+    var P=[];for(i=0;i<D.length;i++)P.push(dar?D[i].offsetTop+24:D[i].offsetTop+D[i].offsetHeight/2);P.push(H-(dar?30:0));if(dar){d="M"+x+" "+P[0];yy=P[0]}
+    for(i=dar?1:0;i<P.length;i++){y=P[i];var h=(y-yy)/2;d+=" C"+(x+g*a*2.2)+" "+(yy+h*.7)+" "+(x+g*a*2.2)+" "+(y-h*.7)+" "+x+" "+y;g=-g;yy=y}
+    yol(dar?15:30,"#0f6f6c");yol(dar?5:10,"#2b9a90");
+    for(i=0;i<D.length;i++){var c=document.createElementNS(N,"circle");c.setAttribute("cx",x);c.setAttribute("cy",P[i]);c.setAttribute("r",dar?10:16);c.setAttribute("fill","#ff5a1f");c.setAttribute("stroke","#f1f4ee");c.setAttribute("stroke-width",dar?3:5);s.appendChild(c)}
+    L.insertBefore(s,L.firstChild)}
+  ciz();window.addEventListener("resize",ciz);window.addEventListener("load",ciz);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ciz);
+})();
+</script>
+</body>
+</html>
