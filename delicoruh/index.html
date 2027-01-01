@@ -20,16 +20,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /* Yerleşim: nehrin akışı. Açılışta logo ve dikey film, altında duraktan durağa inen nehir, sonra tekneler ve kuşamlar. Renkler oyunun kendisinden: derin su, köpük, can yeleği, akçe sarısı. Eski TV tarayıcıları için yerleşim flexbox. */
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(f/barlow-condensed-latin-ext-800-italic.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
-@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(f/barlow-condensed-latin-800-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(f/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
-@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(f/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB}
-@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(f/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(f/barlow-condensed-latin-ext-800-italic.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(f/barlow-condensed-latin-800-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(f/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(f/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(f/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 :root{--su:#062f36;--su2:#0c464e;--kopuk:#f1f4ee;--yelek:#ff5a1f;--sari:#ffc233;--soluk:#b9cdca;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{background:#062f36;scroll-behavior:smooth}

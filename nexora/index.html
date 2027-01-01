@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexora</title>
+<meta name="description" content="Nexora: uçtan uca şifreli, ücretsiz ve açık kaynak mesajlaşma. Telefon numarası istemez, tarayıcıda çalışır.">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge.png">
+<link rel="canonical" href="https://sinekvalesii.github.io/selcukyus/nexora/">
+<meta property="og:title" content="Nexora">
+<meta property="og:description" content="Mesajını sunucu bile okuyamaz. Uçtan uca şifreli, ücretsiz, açık kaynak.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://sinekvalesii.github.io/selcukyus/nexora/">
+<meta property="og:image" content="https://sinekvalesii.github.io/selcukyus/nexora/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Yerleşim: iki yüz. Önde senin gördüğün sohbet, arkada sunucunun gördüğü şifreli metin. Renkler uygulamanın kendisinden. Eski TV tarayıcıları için flexbox. */
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(f/onest-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Onest";font-weight:400;font-display:swap;src:url(f/onest-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-21FF}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(f/onest-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Onest";font-weight:600;font-display:swap;src:url(f/onest-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-21FF}
+@font-face{font-family:"Onest";font-weight:800;font-display:swap;src:url(f/onest-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"Onest";font-weight:800;font-display:swap;src:url(f/onest-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-21FF}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(f/jetbrains-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF,U+1E00-1EFF,U+20A0-20AB}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(f/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-21FF}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#0B1120;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:#0B1120;color:#F9FAFB;font:400 17px/1.6 "Onest",Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%;height:auto}a{color:inherit}
+:focus{outline:3px solid #22C55E;outline-offset:3px}:focus:not(:focus-visible){outline:none}
+.ic{max-width:1160px;margin:0 auto;padding-left:20px;padding-right:20px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1{font-weight:800;font-size:68px;font-size:clamp(42px,6.2vw,80px);line-height:1.03;letter-spacing:-.035em}
+h2{font-weight:800;font-size:44px;font-size:clamp(31px,4.2vw,50px);line-height:1.1;letter-spacing:-.03em;max-width:17em}
+h3{font-weight:600;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.gri{color:#AEB6C4}.alt{margin-top:14px;max-width:58ch;font-size:18px;color:#AEB6C4}
+.dug{display:inline-block;min-height:52px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:17px;line-height:26px;text-decoration:none}
+.ana{background:#22C55E;color:#06240F}.ana:hover{background:#3BD873}.iki{background:#1F2937}.iki:hover{background:#2A3648}
+
+header .ic{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative;z-index:2}
+.mrk{display:flex;align-items:center;font-weight:800;font-size:21px;letter-spacing:-.02em;text-decoration:none}.mrk img{width:34px;height:34px;margin-right:10px}
+.ust{font-size:15px;color:#AEB6C4;text-decoration:none;padding:12px 0}.ust:hover{color:#fff}
+
+.ac{position:relative;overflow:hidden}
+.ac .ic{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:84px}
+.sol{flex:1 1 0;min-width:0;max-width:600px;position:relative;z-index:1}
+.sol .alt{font-size:20px;line-height:1.5}
+.dugler{display:flex;flex-wrap:wrap;margin:24px 0 0 -12px}.dugler>*{margin:12px 0 0 12px}
+.kck{margin-top:20px;font-size:15px;color:#AEB6C4}
+.iki-yuz{flex:none;width:440px;position:relative;margin-left:40px}
+.sifre{position:absolute;top:-28px;bottom:-84px;left:-62px;width:680px;font:400 40px/1.5 "JetBrains Mono",Consolas,monospace;color:#1E6B42;word-break:break-all;overflow:hidden}
+.tel{position:relative;width:322px;border-radius:40px;border:9px solid #1F2937;overflow:hidden;background:#0B1120;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.tel img{width:100%}
+
+.dene{background:#22C55E;color:#06240F;padding:80px 0 84px}
+.dene .alt{color:#0A3A1B}
+.kut{display:flex;flex-wrap:wrap;align-items:stretch;margin:28px -10px 0}.kut>div{flex:1 1 340px;min-width:0;margin:10px;border-radius:18px;padding:22px 24px;background:#0B1120;color:#F9FAFB}
+.kut label,.kut b{display:block;font-weight:600;font-size:16px;color:#AEB6C4;margin-bottom:12px}
+.kut textarea{width:100%;min-height:128px;border:0;border-radius:12px;background:#134D33;color:#fff;font:400 18px/1.5 "Onest",Arial,sans-serif;padding:14px 16px;resize:vertical}
+#cikti{font:400 15px/1.6 "JetBrains Mono",Consolas,monospace;color:#4ADE80;word-break:break-all;min-height:128px}
+.dene small{display:block;font-size:15px;margin-top:16px;max-width:74ch;color:#0A3A1B}
+
+.bol{padding-top:100px}
+.gor{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:34px}.gor>div{width:47.5%}
+.gor h3{font-size:25px;font-weight:800;padding-bottom:14px;border-bottom:3px solid #22C55E}.gor>div+div h3{border-color:#FBBF24}
+.gor li{padding:13px 0;border-bottom:1px solid #1E293B}
+
+.ek{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:42px}.ek li{width:30.5%}
+.ek .kes{height:430px;overflow:hidden;border-radius:26px 26px 0 0;border:8px solid #1F2937;border-bottom:0;background:#0B1120;max-width:322px}
+.ek h3{margin-top:20px}.ek p{margin-top:6px;color:#AEB6C4}
+
+.oz{display:flex;flex-wrap:wrap;margin:24px -18px 0}.oz li{width:25%;padding:20px 18px 0}.oz p{margin-top:6px;font-size:16px;color:#AEB6C4;line-height:1.5}
+
+.dur{margin-top:104px;background:#111827;padding:76px 0}
+.dur .ic{display:flex;flex-wrap:wrap;justify-content:space-between}.dur .ic>div{width:38%}.dur ul{width:54%}
+.dur li{padding:17px 0;border-bottom:1px solid #26344A;color:#D5DAE3}.dur li:first-child{padding-top:4px}.dur li:last-child{border:0}.dur li b{color:#fff;font-weight:600}
+
+.son{text-align:center;padding:104px 0 110px}.son h2{margin:0 auto}.son .alt{margin-left:auto;margin-right:auto}.son .dugler{justify-content:center;margin-left:0}.son .dugler>*{margin:12px 6px 0}
+footer{border-top:1px solid #1E293B;font-size:15px;color:#AEB6C4}footer .ic{display:flex;flex-wrap:wrap;justify-content:space-between;padding-top:24px;padding-bottom:30px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}footer a{display:inline-block;padding:6px 0;margin-right:18px}
+
+@media(max-width:1000px){.iki-yuz{width:340px;margin-left:28px}.tel{width:290px}.oz li{width:50%}}
+@media(max-width:760px){
+.ac .ic{display:block;padding-top:14px;padding-bottom:0}.sol .alt{font-size:18px}
+.iki-yuz{width:auto;margin:44px 0 0;height:500px;overflow:visible}.tel{width:280px;margin:0 auto}
+.sifre{left:-20px;width:100vw;top:-24px;bottom:0;font-size:31px}
+.dene{padding:62px 0 64px;position:relative}.bol{padding-top:76px}
+.gor>div,.dur .ic>div,.dur ul{width:100%}.gor>div+div{margin-top:36px}.dur ul{margin-top:26px}
+.ek li{width:100%;margin-bottom:42px}.ek .kes{height:360px;margin:0 auto}
+.oz{margin-top:8px}.dur{margin-top:80px;padding:62px 0}.son{padding:80px 0 86px}
+}
+@media(max-width:520px){.oz li{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="ic"><a class="mrk" href="#ust"><img src="simge.svg" alt="" width="34" height="34">Nexora</a><a class="ust" href="../">‹ selcukyus</a></div></header>
+
+<main id="ust">
+<section class="ac"><div class="ic">
+<div class="sol">
+<h1>Mesajını sunucu bile okuyamaz.</h1>
+<p class="alt">Nexora, uçtan uca şifreli mesajlaşma uygulaması. Mesajın senin cihazında kilitlenir, yalnız karşındakinin cihazında açılır.</p>
+<div class="dugler"><a class="dug ana" href="https://nexora-aky0.onrender.com/" target="_blank" rel="noopener">Nexora'yı aç</a><a class="dug iki" href="#dene">Şifrelemeyi dene</a></div>
+<p class="kck">Ücretsiz, reklamsız. Telefon numarası istemez, tarayıcıda çalışır.</p>
+</div>
+<div class="iki-yuz">
+<div class="sifre" aria-hidden="true">MwohBURyCx1NTPD8i4ZQvTDVN5UB+9gXYU6BSnCcyWMGXK84EAQYBSKwAVnPxhXxl4eROlm2jU98v1r/vMJGYOcNIGNXBIzkZ7gi9mmEO6zyIOsgqmfE1D8poljbiuwUqwLl/+bYCHp8kDzuW36vfwbqGXp2hHqPe73dLmhYXc2wh+0H0M6h09ZoBhBZR/nsUsGXmDYzHXC2z/fUxdweaDBRVwT0VfTKJM/pLeaLH4g+NupAmpb1HXjK1RkcIygoip8MUiF8PYhrqaGDHLwLKEcIY6+uJ6+6sbA1PS/uM3hFEtQ=</div>
+<div class="tel"><img src="g/sohbet.webp" width="780" height="1600" alt="Nexora'da iki kişi arasında şifreli sohbet ekranı"></div>
+</div>
+</div></section>
+
+<section class="dene" id="dene"><div class="ic">
+<h2>Yaz, sunucunun ne gördüğüne bak</h2>
+<p class="alt">Ne yazarsan yaz, sunucuya yalnız karışık harfler ulaşır. Kısa mesajların hepsi aynı uzunlukta çıkar; boyundan da tahmin edilemez.</p>
+<div class="kut"><div><label for="girdi">Senin yazdığın</label><textarea id="girdi" maxlength="280">Kapı kodu 4821</textarea></div><div><b>Sunucunun gördüğü</b><div id="cikti">MwohBURyCx1NTPD8i4ZQvTDVN5UB+9gXYU6BSnCcyWMGXK84EAQYBSKwAVnPxhXxl4eROlm2jU98v1r/vMJGYOcNIGNXBIzkZ7gi9mmEO6zyIOsgqmfE1D8poljbiuwUqwLl/+bYCHp8kDzuW36vfwbqGXp2hHqPe73dLmhYXc2wh+0H0M6h09ZoBhBZR/nsUsGXmDYzHXC2z/fUxdweaDBRVwT0VfTKJM/pLeaLH4g+NupAmpb1HXjK1RkcIygoip8MUiF8PYhrqaGDHLwLKEcIY6+uJ6+6sbA1PS/uM3hFEtQ=</div></div></div>
+<small>Bu deneme tarayıcında AES-256-GCM ile çalışır, yazdığın hiçbir yere gönderilmez. Uygulamanın kendisi mesajlarda Signal Protocol kullanır. Yukarıda telefonun arkasındaki metin, gerçek bir Nexora mesajının veritabanındaki kaydıdır.</small>
+</div></section>
+
+<section class="bol"><div class="ic">
+<h2>Ne gizli, ne değil</h2>
+<p class="alt">Şifreleme her şeyi saklamaz. Neyi bildiğimizi ve bilmediğimizi açıkça yazıyoruz.</p>
+<div class="gor">
+<div><h3>Sunucu göremez</h3><ul><li>Mesajlarını, fotoğraflarını, sesli mesajlarını, dosyalarını</li><li>Dosya adlarını ve türlerini</li><li>Grubunun adını ve kimlerin üye olduğunu</li><li>Yanıtlarını, tepkilerini, okudun mu bilgisini</li><li>Özel anahtarlarını</li></ul></div>
+<div><h3>Sunucu görür</h3><ul><li>Kime, ne zaman mesaj attığını</li><li>Mesajın ve dosyanın yaklaşık boyutunu</li><li>Kullanıcı adını, görünen adını, profil fotoğrafını</li><li>IP adresini ve bağlı cihazlarının adını</li><li>Son görülmeni, gizlemediysen</li></ul></div>
+</div>
+</div></section>
+
+<section class="bol"><div class="ic">
+<h2>Alıştığın gibi, öğrenecek bir şey yok</h2>
+<ul class="ek">
+<li><div class="kes"><img src="g/liste.webp" width="780" height="1600" alt="Sohbet listesi ekranı" loading="lazy"></div><h3>Sohbetlerin tek yerde</h3><p>Ara, klasörle, kaydırıp arşivle. Arama cihazında yapılır, sunucuya gitmez.</p></li>
+<li><div class="kes"><img src="g/grup.webp" width="780" height="1600" alt="Grup sohbeti ekranı" loading="lazy"></div><h3>Gruplar</h3><p>Anket aç, birinden bahset, çıkartma gönder. Bağlantıyla ya da karekodla davet et.</p></li>
+<li><div class="kes"><img src="g/numara.webp" width="780" height="1600" alt="Güvenlik numarası doğrulama ekranı" loading="lazy"></div><h3>Karşındaki gerçekten o mu?</h3><p>Karekodu okut ya da 60 haneyi karşılaştır. Eşleşiyorsa araya kimse girmemiştir.</p></li>
+</ul>
+</div></section>
+
+<section class="bol" style="padding-top:64px"><div class="ic"><h2>Dahası</h2><ul class="oz"><li><h3>Mesajlaşma</h3><p>Yanıtla, düzenle, herkesten sil, tepki ver, yıldızla. Sohbetleri klasörle, arşivle, sabitle.</p></li><li><h3>Sesli ve görüntülü arama</h3><p>Birebir ya da altı kişiye kadar grup araması. Ağın değişirse kendiliğinden yeniden bağlanır.</p></li><li><h3>Kanal ve davet bağlantısı</h3><p>256 aboneye kadar kanal. Aboneler birbirini görmez, yalnız yöneticiler yazar.</p></li><li><h3>Zamanlanmış mesaj</h3><p>Telefonun kapalıyken de vaktinde gider. O ana kadar alıcı da sunucu da okuyamaz.</p></li><li><h3>Tek görüntülemelik</h3><p>Fotoğraf ya da video bir kez açılır, kapanınca anahtarı iki tarafta da silinir.</p></li><li><h3>Kaybolan mesajlar</h3><p>Beş dakikadan doksan güne kadar süreyi sen seç, sonrası kendiliğinden silinir.</p></li><li><h3>Mesaj istekleri</h3><p>Tanımadıkların önce istek kutusuna düşer. Kabul edene kadar okudun mu bilemezler, seni arayamazlar.</p></li><li><h3>Altı cihaz</h3><p>Yeni cihazı karekodla bağla, sohbet geçmişin şifreli olarak taşınsın.</p></li></ul></div></section>
+
+<section class="dur"><div class="ic">
+<div><h2>Bilerek kullan</h2><p class="alt">Nexora tek kişinin geliştirdiği açık kaynak bir proje. Sınırlarını saklamıyoruz.</p></div>
+<ul>
+<li><b>Bağımsız denetimden geçmedi.</b> Signal ile aynı güvenlikte olduğunu iddia etmez. Hayati gizlilik gerekiyorsa denetlenmiş bir uygulama seç.</li>
+<li><b>Parolanı unutma.</b> Mesajların cihazında parolanla kilitlenir, unutursan biz de açamayız.</li>
+<li><b>İlk açılış bekletebilir.</b> Ücretsiz sunucu uykudaysa uyanması bir dakikayı bulabilir.</li>
+<li><b>En az 16 yaş.</b> Acil aramalar (112) için kullanılamaz.</li>
+</ul>
+</div></section>
+
+<section class="son"><div class="ic">
+<h2>Kullanıcı adı, parola, tamam</h2>
+<p class="alt">Telefonda, tablette, bilgisayarda aynı adresten aç. Android uygulaması hazırlanıyor.</p>
+<div class="dugler"><a class="dug ana" href="https://nexora-aky0.onrender.com/" target="_blank" rel="noopener">Nexora'yı aç</a><a class="dug iki" href="https://github.com/sinekvalesii/nexora" target="_blank" rel="noopener">Kaynak kodu</a></div>
+</div></section>
+</main>
+<footer><div class="ic"><span style="padding:6px 0">Nexora. Yapım: <a href="https://sinekvalesii.github.io/selcukyus/" style="padding:0">selcukyus</a></span><span><a href="https://nexora-aky0.onrender.com/yasal/gizlilik.html">Gizlilik</a><a href="https://nexora-aky0.onrender.com/yasal/kosullar.html">Koşullar</a><a href="https://github.com/sinekvalesii/nexora/blob/main/SECURITY.md">Güvenlik belgesi</a></span></div></footer>
+
+<script>
+(function(){
+  var g=document.getElementById("girdi"),c=document.getElementById("cikti"),S=window.crypto&&crypto.subtle,no=0;
+  if(!S||!window.TextEncoder||!window.Promise)return;
+  var A=S.generateKey({name:"AES-GCM",length:256},false,["encrypt"]);
+  function sifrele(){
+    var n=++no,m=new TextEncoder().encode(g.value),d=new Uint8Array(Math.ceil((m.length+1)/160)*160),iv=crypto.getRandomValues(new Uint8Array(12));
+    d.set(m);d[m.length]=128; /* uygulamadaki gibi 160 baytlık dolgu */
+    A.then(function(k){return S.encrypt({name:"AES-GCM",iv:iv},k,d)}).then(function(b){
+      if(n!==no)return;var u=new Uint8Array(b),s="",i;for(i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);c.textContent=btoa(s)})["catch"](function(){})}
+  g.addEventListener("input",sifrele);sifrele();
+})();
+</script>
+</body>
+</html>
